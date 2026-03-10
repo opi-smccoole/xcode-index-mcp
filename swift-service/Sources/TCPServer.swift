@@ -99,7 +99,7 @@ class TCPServer {
     }
     
     private func handleClient(_ clientSocket: Int32) {
-        var buffer = [UInt8](repeating: 0, count: 1024)
+        var buffer = [UInt8](repeating: 0, count: 65536)
         
         while true {
             let bytesRead = read(clientSocket, &buffer, buffer.count)
